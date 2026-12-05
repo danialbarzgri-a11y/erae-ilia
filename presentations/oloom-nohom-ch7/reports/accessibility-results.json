@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-05T19:10:51.386Z",
+  "date": "2026-12-05T19:37:03.972Z",
   "tool": "axe-core 4.14.1",
   "browser": "158.0.8127.0",
-  "scans": 34,
+  "scans": 36,
   "violations": 0,
   "results": [
     {
@@ -125,6 +125,11 @@
       "incompleteRules": [
         "color-contrast"
       ]
+    },
+    {
+      "name": "light photo viewer",
+      "violations": [],
+      "incompleteRules": []
     },
     {
       "name": "light comparison dialog",
@@ -251,6 +256,11 @@
       "incompleteRules": [
         "color-contrast"
       ]
+    },
+    {
+      "name": "dark photo viewer",
+      "violations": [],
+      "incompleteRules": []
     },
     {
       "name": "dark comparison dialog",

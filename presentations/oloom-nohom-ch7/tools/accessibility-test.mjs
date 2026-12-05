@@ -63,6 +63,10 @@ try {
       await scan(`${theme} ${name} dialog`);
       await page.keyboard.press("Escape");
     }
+    await page.evaluate(() => Presentation.go(0));
+    await page.locator("[data-photo]").first().click();
+    await scan(`${theme} photo viewer`);
+    await page.keyboard.press("Escape");
     await page.evaluate(() => Presentation.go(11));
     await page.click("[data-compare]");
     await scan(`${theme} comparison dialog`);

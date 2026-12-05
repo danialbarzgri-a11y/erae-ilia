@@ -18,7 +18,9 @@
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/refinement.css" />
     <script src="js/diagrams.js" defer></script>
+    <script src="js/photos.js" defer></script>
     <script src="js/slides.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/interactions.js" defer></script>
@@ -321,6 +323,32 @@
       <p class="modal-footnote">
         بازنویسی متن اصلی صفحات ۷۶ تا ۷۸؛ دسته‌بندی برای توضیح است، نه فعالیت
         دانش‌آموزی.
+      </p>
+    </dialog>
+    <dialog
+      id="photo-dialog"
+      class="modal photo-modal"
+      aria-labelledby="photo-title"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">عکس واقعی · فایل محلی</span>
+          <h2 id="photo-title">نمای نزدیک شواهد</h2>
+        </div>
+        <button
+          class="icon-btn close-dialog"
+          type="button"
+          aria-label="بستن تصویر"
+        >
+          ×
+        </button>
+      </div>
+      <img id="photo-large" alt="" />
+      <p id="photo-caption"></p>
+      <p id="photo-attribution" dir="ltr"></p>
+      <p class="modal-footnote">
+        اعتبار و مجوز کامل در SOURCES.md همراه ارائه ثبت شده است. بزرگ‌نمایی،
+        جزئیات تازه‌ای فراتر از وضوح فایل اصلی ایجاد نمی‌کند.
       </p>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>

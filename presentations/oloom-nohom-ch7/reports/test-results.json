@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05T19:12:29.409Z",
+  "date": "2026-12-05T19:36:57.313Z",
   "browser": "158.0.8127.0",
   "engine": "Chromium",
   "urlScheme": "file://",
@@ -11,6 +11,10 @@
     },
     {
       "name": "13 unique slides in both themes: content, notes, image decode, diagram bounds",
+      "result": "PASS"
+    },
+    {
+      "name": "visible lesson explanations, 15 unique local photos and accessible photo viewer",
       "result": "PASS"
     },
     {
@@ -62,7 +66,7 @@
       "result": "PASS"
     },
     {
-      "name": "mobile touch swipe changes slides in RTL direction",
+      "name": "mobile RTL swipe works on text and photographs without opening the viewer",
       "result": "PASS"
     },
     {

@@ -1,18 +1,26 @@
 "use strict";
 (() => {
-  const credits = {
-    "shell-rock": "Brocken Inaglory · CC BY-SA 3.0",
-    trilobite: "DanielCD · Public domain",
-    fish: "Daderot · CC0 1.0",
-    amber: "Adrian Pingstone · Public domain",
-    "petrified-wood": "Michael Gäbler · CC BY 3.0",
-    trace: "Mark A. Wilson · Public domain",
-  };
   function source(slide) {
     return `<div class="source-tag">کتاب درسی · صفحهٔ ${slide.page}</div>`;
   }
   function photo(slide) {
-    return `<figure class="photo-wrap"><img src="assets/images/fossils/${slide.image}.jpg" alt="${slide.alt}" decoding="sync"><figcaption>${slide.caption}</figcaption></figure><div class="photo-credit">${credits[slide.image]}</div>`;
+    const item = window.PHOTOS[slide.image];
+    return `<div class="photo-card"><figure class="photo-wrap"><button class="photo-open" type="button" data-photo="${slide.image}" aria-label="نمایش بزرگ‌تر: ${slide.alt}" aria-haspopup="dialog"><img src="${item.file}" alt="${slide.alt}" decoding="sync"><span class="photo-zoom" aria-hidden="true">↗</span></button><figcaption>${slide.caption}</figcaption></figure><div class="photo-credit">${item.credit}</div></div>`;
+  }
+  function gallery(slide, includeMain = false) {
+    const items = [
+      ...(includeMain && slide.image ? [slide] : []),
+      ...(slide.gallery || []),
+    ];
+    return items.length
+      ? `<div class="photo-grid ${items.length > 1 ? "photo-pair" : ""}">${items.map(photo).join("")}</div>`
+      : "";
+  }
+  function explanation(slide) {
+    return `<aside class="lesson-explainer" aria-label="توضیح علمی"><strong>${slide.explanation.title}</strong><p>${slide.explanation.text}</p></aside>`;
+  }
+  function bridge(slide) {
+    return `<p class="slide-bridge"><span aria-hidden="true">←</span>${slide.next}</p>`;
   }
   function diagram(slide) {
     return slide.diagram
@@ -41,12 +49,12 @@
       : "";
     let body;
     if (isWide) {
-      body = `<div class="slide-copy">${heading}</div><div class="slide-visual">${diagram(slide)}<p class="diagram-note">نمودار شماتیک · ${slide.diagram === "formation" ? "ترتیب از راست به چپ؛ دفن بقایا هم‌زمان با رسوب‌گذاری رخ می‌دهد." : slide.diagram === "molds" ? "بالا: نقش سطح خارجی · پایین: پرشدن داخل و ثبت سطح داخلی" : "تمام مفاهیم اصلی فصل در یک نگاه"}<span class="mobile-diagram-hint"> · برای دیدن همهٔ نمودار، آن را افقی بکشید.</span></p></div><div class="wide-bottom">${detail}${compare}${source(slide)}</div>`;
+      body = `<div class="slide-copy">${heading}</div><div class="slide-visual"><div class="diagram-panel">${diagram(slide)}<p class="diagram-note">${slide.diagram === "formation" ? "ترتیب از راست به چپ · عکس‌ها شواهد واقعیِ مرتبط‌اند، نه توالی عکاسی یک جاندار." : slide.diagram === "molds" ? "نمودار شماتیک · بالا: سطح خارجی؛ پایین: سطح داخلی" : "نقشهٔ مفهومی فصل؛ پیوند میان شواهد، شرایط و روش‌های حفظ"}<span class="mobile-diagram-hint"> · نمودار را افقی بکشید.</span></p></div>${gallery(slide)}</div><div class="wide-bottom"><div class="wide-science">${explanation(slide)}${detail}</div><div class="wide-actions">${compare}${source(slide)}</div></div>`;
     } else {
-      body = `<div class="slide-copy">${heading}${detail}${points}${isCover ? '<div class="cover-rule"></div><div class="cover-bottom"><span>۱۳</span><span>اسلاید · یک روایت از گذشته</span></div>' : ""}${source(slide)}</div><div class="slide-visual">${isCover ? '<span class="cover-number" aria-hidden="true">۷</span>' : '<div class="visual-label">FIELD NOTES / ' + String(i + 1).padStart(2, "0") + "</div>"}${slide.image ? photo(slide) : ""}${diagram(slide)}${slide.diagram && !slide.compact ? '<p class="diagram-note">نمودار شماتیک آموزشی؛ بدون مقیاس واقعی</p>' : ""}</div>`;
+      body = `<div class="slide-copy">${heading}${detail}${points}${explanation(slide)}${isCover ? '<div class="cover-bottom"><span>۱۳</span><span>اسلاید · یک روایت از گذشته</span></div>' : bridge(slide)}${source(slide)}</div><div class="slide-visual">${isCover ? '<span class="cover-number" aria-hidden="true">۷</span>' : '<div class="visual-label">شواهد واقعی / ' + Presentation.fa(i + 1, true) + "</div>"}${slide.image ? gallery(slide, true) : gallery(slide)}${diagram(slide)}${slide.diagram && !slide.compact ? '<p class="diagram-note">نمودار شماتیک آموزشی؛ بدون مقیاس واقعی</p>' : ""}</div>`;
     }
     const stage = document.getElementById("stage");
-    stage.innerHTML = `<article class="slide ${slide.type || ""} ${slide.compact ? "compact" : ""}" aria-labelledby="slide-title" data-number="${String(i + 1).padStart(2, "0")}">${body}</article>`;
+    stage.innerHTML = `<article class="slide ${slide.type || ""} ${slide.compact ? "compact" : ""} ${slide.gallery ? "has-gallery" : ""} ${slide.image && slide.diagram ? "photo-and-diagram" : ""}" aria-labelledby="slide-title" data-number="${String(i + 1).padStart(2, "0")}">${body}</article>`;
     document.getElementById("section-label").textContent = slide.section;
     document.getElementById("counter").textContent =
       `${Presentation.fa(i + 1, true)} / ${Presentation.fa(Presentation.total, true)}`;

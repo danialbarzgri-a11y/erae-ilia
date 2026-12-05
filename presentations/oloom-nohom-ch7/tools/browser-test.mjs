@@ -90,7 +90,11 @@ try {
           await at(i + 1);
           await page.evaluate(async () => {
             await document.fonts.ready;
-            await Promise.all([...document.images].map((img) => img.decode()));
+            await Promise.all(
+              [...document.querySelectorAll("#stage img")].map((img) =>
+                img.decode(),
+              ),
+            );
           });
           assert(await page.locator("#slide-title").innerText());
           assert(
@@ -132,6 +136,40 @@ try {
   );
   await page.evaluate(() => Presentation.go(0));
   await page.screenshot({ path: join(screenshotDir, "cover-dark.png") });
+  await check(
+    "visible lesson explanations, 15 unique local photos and accessible photo viewer",
+    async () => {
+      const photos = new Set();
+      for (let i = 0; i < 13; i++) {
+        await page.evaluate((i) => Presentation.go(i), i);
+        assert(
+          (await page.locator("#stage .lesson-explainer").innerText()).length >
+            80,
+        );
+        if (i < 12) assert(await page.locator("#stage [data-photo]").count());
+        for (const button of await page.locator("#stage [data-photo]").all()) {
+          photos.add(await button.getAttribute("data-photo"));
+          await button.click();
+          assert(await page.locator("#photo-dialog").evaluate((d) => d.open));
+          await page.locator("#photo-large").evaluate((img) => img.decode());
+          assert(
+            (await page.locator("#photo-attribution").innerText()).length > 5,
+          );
+          const before = await page.evaluate(() => Presentation.current);
+          await page.keyboard.press("ArrowLeft");
+          assert.equal(await page.evaluate(() => Presentation.current), before);
+          await page.keyboard.press("Escape");
+          assert.equal(
+            await page.locator("#photo-dialog").evaluate((d) => d.open),
+            false,
+          );
+          assert(await button.evaluate((b) => document.activeElement === b));
+        }
+      }
+      assert.equal(photos.size, 15);
+      await page.evaluate(() => Presentation.go(0));
+    },
+  );
   await check("theme choice persists after reload", async () => {
     await page.reload();
     assert.equal(await page.getAttribute("html", "data-theme"), "dark");
@@ -208,6 +246,19 @@ try {
   });
   await page.click("#theme-toggle");
   await page.screenshot({ path: join(screenshotDir, "molds-light.png") });
+  for (const [index, name] of [
+    [4, "formation-light.png"],
+    [8, "preservation-light.png"],
+  ]) {
+    await page.evaluate((index) => Presentation.go(index), index);
+    await page.evaluate(() =>
+      Promise.all(
+        [...document.querySelectorAll("#stage img")].map((img) => img.decode()),
+      ),
+    );
+    await page.screenshot({ path: join(screenshotDir, name) });
+  }
+
   await check("fullscreen enters, updates ARIA, and exits", async () => {
     await page.click("#fullscreen");
     await page.waitForFunction(() => !!document.fullscreenElement);
@@ -261,6 +312,32 @@ try {
             );
             assert(size.width <= size.viewport + 1, "horizontal page overflow");
             assert(Math.abs(size.ratio - 16 / 9) < 0.02, "16:9 stage");
+            const clipped = await page.evaluate(() => {
+              const frame = document
+                .getElementById("stage")
+                .getBoundingClientRect();
+              return [
+                ...document.querySelectorAll(
+                  "#stage h1,#stage p,#stage .point,#stage .source-tag,#stage figcaption,#stage .photo-credit,#stage svg text",
+                ),
+              ]
+                .filter((el) => {
+                  const r = el.getBoundingClientRect();
+                  return (
+                    r.width > 0 &&
+                    (r.left < frame.left - 2 ||
+                      r.right > frame.right + 2 ||
+                      r.top < frame.top - 2 ||
+                      r.bottom > frame.bottom + 2)
+                  );
+                })
+                .map((el) => el.textContent);
+            });
+            assert.deepEqual(
+              clipped,
+              [],
+              `${width}x${height} slide ${i + 1} content clipped`,
+            );
           }
         }
         layouts.push({ width, height, result: "PASS", themes: 2, slides: 13 });
@@ -338,7 +415,7 @@ try {
     },
   );
   await check(
-    "mobile touch swipe changes slides in RTL direction",
+    "mobile RTL swipe works on text and photographs without opening the viewer",
     async () => {
       await mp.evaluate(() => Presentation.go(0));
       await mp.evaluate(() => scrollTo(0, 0));
@@ -369,6 +446,30 @@ try {
         touchPoints: [],
       });
       assert.equal(await mp.evaluate(() => Presentation.current), 0);
+      const image = mp.locator("#stage .photo-open").first();
+      await image.scrollIntoViewIfNeeded();
+      const box = await image.boundingBox();
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x: box.x + 40, y: box.y + 60 }],
+      });
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: box.x + 180, y: box.y + 62 }],
+      });
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      assert.equal(await mp.evaluate(() => Presentation.current), 1);
+      assert.equal(
+        await mp.locator("#photo-dialog").evaluate((d) => d.open),
+        false,
+      );
+      await mp.evaluate(() => {
+        Presentation.go(0);
+        scrollTo(0, 0);
+      });
     },
   );
   await mp.click("#theme-toggle");

@@ -1,9 +1,9 @@
 {
   "result": "PASS",
   "slides": 13,
-  "photos": 6,
+  "photos": 15,
   "diagrams": 10,
-  "localReferencesChecked": 18,
+  "localReferencesChecked": 29,
   "javascriptSyntax": "PASS",
   "diagramBundle": "synchronized",
   "assetHashes": "PASS",

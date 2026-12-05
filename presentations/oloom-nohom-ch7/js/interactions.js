@@ -1,6 +1,7 @@
 "use strict";
 window.Interactions = (() => {
   let toastTimer;
+  let suppressPhotoUntil = 0;
   function toast(message) {
     const element = document.getElementById("toast");
     clearTimeout(toastTimer);
@@ -38,6 +39,22 @@ window.Interactions = (() => {
     });
     document.getElementById("stage").addEventListener("click", (event) => {
       if (event.target.closest("[data-compare]")) open("compare-dialog");
+      const button = event.target.closest("[data-photo]");
+      if (button) {
+        if (performance.now() < suppressPhotoUntil) {
+          event.preventDefault();
+          return;
+        }
+        const item = window.PHOTOS[button.dataset.photo];
+        const image = document.getElementById("photo-large");
+        image.src = item.file;
+        image.alt = button.querySelector("img").alt;
+        document.getElementById("photo-caption").textContent = button
+          .closest("figure")
+          .querySelector("figcaption").textContent;
+        document.getElementById("photo-attribution").textContent = item.credit;
+        open("photo-dialog");
+      }
     });
     const fullscreen = document.getElementById("fullscreen");
     fullscreen.addEventListener("click", async () => {
@@ -78,7 +95,7 @@ window.Interactions = (() => {
       (event) => {
         if (
           event.touches.length !== 1 ||
-          event.target.closest("button,a,.diagram")
+          event.target.closest("button:not([data-photo]),a,.diagram")
         ) {
           start = null;
           return;
@@ -97,6 +114,7 @@ window.Interactions = (() => {
           dy = p.clientY - start.y;
         start = null;
         if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        suppressPhotoUntil = performance.now() + 450;
         Presentation.go(Presentation.current + (dx > 0 ? 1 : -1));
       },
       { passive: true },

@@ -52,6 +52,22 @@ Copyright (c) 2015, The Vazirmatn Project Authors. مجوز SIL Open Font Licens
 
 تغییرات عکس‌ها: دریافت نسخهٔ نمایشی JPEG و اعمال CSS شامل برش متناسب با قاب، کاهش اشباع، sepia و روشنایی. بازنشر این بسته باید این اطلاعیه و فایل SOURCES را حفظ کند. عکس‌ها نشان‌دهندهٔ تأیید این پروژه از سوی عکاس یا موزه نیستند.
 
+## عکس‌های اضافه‌شده در ویرایش دوم
+
+| فایل | پدیدآورنده | مجوز |
+|---|---|---|
+| `layers.jpg` | Mark A. Wilson | Public domain |
+| `sediment-plume.jpg` | NASA / Norman Kuring | Public domain (US federal work) |
+| `fossil-bed.jpg` | Mark A. Wilson | Public domain |
+| `leaf.jpg` | Mark A. Wilson | Public domain |
+| `hard-shell.jpg` | James St. John | CC BY 2.0 |
+| `glacier.jpg` | Dirk Beyer | CC BY-SA 3.0 |
+| `external-mold.jpg` | Mark A. Wilson | CC0 1.0 |
+| `internal-mold.jpg` | James St. John | CC BY 2.0 |
+| `mammoth.jpg` | Ruth Hartnup | CC BY 2.0 |
+
+CC BY 2.0: https://creativecommons.org/licenses/by/2.0/ — نسبت‌دهی و اعلام تغییرات لازم است. اعتبار عکاس کنار عکس و در نمای بزرگ‌تر نمایش داده می‌شود؛ لینک منبع و مجوز در SOURCES.md و manifest همراه پروژه ثبت شده‌اند. تغییرات نمایشی شامل برش، اندازهٔ نمایشی، گوشهٔ گرد و تنظیم ملایم رنگ با CSS است. تصویر یخچال و هر اقتباس نمایشی آن تحت CC BY-SA 3.0 باقی می‌مانند؛ گزینهٔ GFDL انتخاب نشده است. حقوق عکس NASA مربوط به همان فایل ثبت‌شده است، نه ادعای عمومی دربارهٔ همهٔ تصاویر سایت NASA؛ لوگوها و نشان‌های سازمان استفاده نشده‌اند و تأیید سازمان ادعا نمی‌شود.
+
 ## ابزارهای توسعه
 
 PyMuPDF برای مطالعهٔ منبع و Playwright/Chromium برای تست استفاده شده‌اند؛ هیچ‌کدام وابستگی اجرایی یا جزء توزیعی ارائه نیستند. ZIP شامل محیط مجازی، node_modules، مرورگر، اطلاعات احراز هویت یا PDF اولیه نیست.

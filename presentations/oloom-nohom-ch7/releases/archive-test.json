@@ -1,13 +1,16 @@
 {
   "zip": "Oloom_Nohom_Chapter_7_Offline_Presentation.zip",
+  "sha256": "a0d32d155473da765cbc1a338186ca5040f30a66255f200454c8cae5bbe076f5",
   "sourceMatch": "All ZIP entries matched project sources byte for byte before testing",
   "crcCheck": "PASS",
   "rootFolder": "oloom-nohom-ch7",
   "extractedRun": "PASS",
   "scheme": "file://",
   "network": "Playwright BrowserContext offline:true throughout",
-  "passedGroups": 16,
+  "passedGroups": 17,
   "browser": "158.0.8127.0",
   "externalRequests": [],
-  "errors": []
+  "failedRequests": [],
+  "errors": [],
+  "testedAt": "2026-12-05T19:37:33.261Z"
 }
