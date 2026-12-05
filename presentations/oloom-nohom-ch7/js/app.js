@@ -1,0 +1,94 @@
+"use strict";
+(() => {
+  const credits = {
+    "shell-rock": "Brocken Inaglory · CC BY-SA 3.0",
+    trilobite: "DanielCD · Public domain",
+    fish: "Daderot · CC0 1.0",
+    amber: "Adrian Pingstone · Public domain",
+    "petrified-wood": "Michael Gäbler · CC BY 3.0",
+    trace: "Mark A. Wilson · Public domain",
+  };
+  function source(slide) {
+    return `<div class="source-tag">کتاب درسی · صفحهٔ ${slide.page}</div>`;
+  }
+  function photo(slide) {
+    return `<figure class="photo-wrap"><img src="assets/images/fossils/${slide.image}.jpg" alt="${slide.alt}" decoding="sync"><figcaption>${slide.caption}</figcaption></figure><div class="photo-credit">${credits[slide.image]}</div>`;
+  }
+  function diagram(slide) {
+    return slide.diagram
+      ? `<div class="diagram"${(slide.type || "").includes("wide") ? ' tabindex="0" role="region" aria-label="نمودار آموزشی؛ در نمایشگر کوچک با کلیدهای افقی قابل پیمایش"' : ""}>${window.DIAGRAMS[slide.diagram]}</div>`
+      : "";
+  }
+  function render() {
+    const i = Presentation.current,
+      slide = window.SLIDES[i];
+    const isWide = (slide.type || "").includes("wide");
+    const isCover = slide.type === "cover";
+    const heading = `<span class="eyebrow">${slide.section}</span><h1 id="slide-title">${slide.title}</h1><p class="lead">${slide.lead}</p>`;
+    const detail = `<p class="detail">${slide.detail}</p>`;
+    const points = slide.points.length
+      ? '<div class="slide-points">' +
+        slide.points
+          .map(
+            ([title, body]) =>
+              `<div class="point"><strong>${title}</strong><p>${body}</p></div>`,
+          )
+          .join("") +
+        "</div>"
+      : "";
+    const compare = slide.compare
+      ? '<button class="compare-btn" type="button" data-compare aria-haspopup="dialog">مقایسهٔ روش‌های حفظ ↗</button>'
+      : "";
+    let body;
+    if (isWide) {
+      body = `<div class="slide-copy">${heading}</div><div class="slide-visual">${diagram(slide)}<p class="diagram-note">نمودار شماتیک · ${slide.diagram === "formation" ? "ترتیب از راست به چپ؛ دفن بقایا هم‌زمان با رسوب‌گذاری رخ می‌دهد." : slide.diagram === "molds" ? "بالا: نقش سطح خارجی · پایین: پرشدن داخل و ثبت سطح داخلی" : "تمام مفاهیم اصلی فصل در یک نگاه"}<span class="mobile-diagram-hint"> · برای دیدن همهٔ نمودار، آن را افقی بکشید.</span></p></div><div class="wide-bottom">${detail}${compare}${source(slide)}</div>`;
+    } else {
+      body = `<div class="slide-copy">${heading}${detail}${points}${isCover ? '<div class="cover-rule"></div><div class="cover-bottom"><span>۱۳</span><span>اسلاید · یک روایت از گذشته</span></div>' : ""}${source(slide)}</div><div class="slide-visual">${isCover ? '<span class="cover-number" aria-hidden="true">۷</span>' : '<div class="visual-label">FIELD NOTES / ' + String(i + 1).padStart(2, "0") + "</div>"}${slide.image ? photo(slide) : ""}${diagram(slide)}${slide.diagram && !slide.compact ? '<p class="diagram-note">نمودار شماتیک آموزشی؛ بدون مقیاس واقعی</p>' : ""}</div>`;
+    }
+    const stage = document.getElementById("stage");
+    stage.innerHTML = `<article class="slide ${slide.type || ""} ${slide.compact ? "compact" : ""}" aria-labelledby="slide-title" data-number="${String(i + 1).padStart(2, "0")}">${body}</article>`;
+    document.getElementById("section-label").textContent = slide.section;
+    document.getElementById("counter").textContent =
+      `${Presentation.fa(i + 1, true)} / ${Presentation.fa(Presentation.total, true)}`;
+    document
+      .getElementById("counter")
+      .setAttribute(
+        "aria-label",
+        `اسلاید ${Presentation.fa(i + 1)} از ${Presentation.fa(Presentation.total)}`,
+      );
+    document.getElementById("announcement").textContent =
+      `اسلاید ${Presentation.fa(i + 1)} از ${Presentation.fa(Presentation.total)}؛ ${slide.title.replace("\n", " ")}`;
+    document.title = `${slide.short} | علوم نهم · فصل هفتم`;
+    for (const id of ["previous", "notes-prev"])
+      document.getElementById(id).disabled = i === 0;
+    for (const id of ["next", "notes-next"])
+      document.getElementById(id).disabled = i === Presentation.total - 1;
+    document.querySelector("#next span").textContent =
+      i === Presentation.total - 1 ? "پایان ارائه" : "اسلاید بعدی";
+    document.querySelectorAll("[data-slide]").forEach((button) => {
+      if (Number(button.dataset.slide) === i)
+        button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    const progress = document.getElementById("progress");
+    progress.setAttribute("aria-valuenow", String(i + 1));
+    progress.querySelector("span").style.width =
+      `${((i + 1) / Presentation.total) * 100}%`;
+    document.getElementById("notes-content").innerHTML =
+      `<span class="notes-source">اسلاید ${Presentation.fa(i + 1)} · صفحهٔ ${slide.page}</span><h3>${slide.title.replace("\n", " ")}</h3><p>${slide.note}</p><p class="next-link"><strong>پیوند به ادامه</strong><br>${slide.next}</p>`;
+    document.getElementById("notes-dialog").scrollTop = 0;
+  }
+  document.getElementById("compare-body").innerHTML = window.COMPARISON.map(
+    (row) =>
+      "<tr>" +
+      row
+        .map((cell, i) =>
+          i === 0 ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`,
+        )
+        .join("") +
+      "</tr>",
+  ).join("");
+  document.addEventListener("slidechange", render);
+  Interactions.init();
+  Presentation.init();
+})();

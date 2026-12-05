@@ -1,0 +1,92 @@
+[
+  {
+    "file": "assets/images/fossils/shell-rock.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandstone_with_fossil_shells.jpg",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "slide": 1,
+    "dimensions": [
+      960,
+      676
+    ],
+    "bytes": 254478,
+    "sha256": "ff5281dbf75198420f17cf2cb07826555c71178cd863218ccf88b536019af202",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  },
+  {
+    "file": "assets/images/fossils/trilobite.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Asaphus_kowalewskii_3.jpg",
+    "author": "DanielCD",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Asaphus_kowalewskii_3.jpg",
+    "slide": 3,
+    "dimensions": [
+      640,
+      480
+    ],
+    "bytes": 57317,
+    "sha256": "77c0ba64d3fadf61d8c0f4dd3026b303a218fffd7256bbe489fd224cc327feb1",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  },
+  {
+    "file": "assets/images/fossils/fish.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leptolepides_knorri_-_Museum_fur_Naturkunde,_Berlin_-_DSC09937.JPG",
+    "author": "Daderot",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "slide": 8,
+    "dimensions": [
+      500,
+      314
+    ],
+    "bytes": 29422,
+    "sha256": "f7cde9d0a055d3ec587cfa4ea6e5c8e5597d14e29cf6ab941bf66bd925af9a60",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  },
+  {
+    "file": "assets/images/fossils/amber.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber.insect.800pix.050203.jpg",
+    "author": "Adrian Pingstone (Apingstone)",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Amber.insect.800pix.050203.jpg",
+    "slide": 9,
+    "dimensions": [
+      800,
+      359
+    ],
+    "bytes": 42443,
+    "sha256": "f166d9a1b87aabefe6b87316d4aceeb40931b4a07176e26f67d9eb0bbb49e54d",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  },
+  {
+    "file": "assets/images/fossils/petrified-wood.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Polished_slice_of_petrified_wood.jpg",
+    "author": "Michael Gäbler",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "slide": 10,
+    "dimensions": [
+      500,
+      606
+    ],
+    "bytes": 98538,
+    "sha256": "3f0081cd3d0d62e0d0967580a08af088a5c420815490863ce48231eb97dbb96a",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  },
+  {
+    "file": "assets/images/fossils/trace.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RusophycusOrdovician.jpg",
+    "author": "Mark A. Wilson (Wilson44691), College of Wooster",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:RusophycusOrdovician.jpg",
+    "slide": 11,
+    "dimensions": [
+      960,
+      568
+    ],
+    "bytes": 210573,
+    "sha256": "9f302b2450b50eb2daf81993f9ccd29d33bd72f03f2c2dd72a78fce6788e7762",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation."
+  }
+]

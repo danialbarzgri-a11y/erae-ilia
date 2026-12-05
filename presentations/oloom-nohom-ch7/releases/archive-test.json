@@ -1,0 +1,13 @@
+{
+  "zip": "Oloom_Nohom_Chapter_7_Offline_Presentation.zip",
+  "sourceMatch": "All ZIP entries matched project sources byte for byte before testing",
+  "crcCheck": "PASS",
+  "rootFolder": "oloom-nohom-ch7",
+  "extractedRun": "PASS",
+  "scheme": "file://",
+  "network": "Playwright BrowserContext offline:true throughout",
+  "passedGroups": 16,
+  "browser": "158.0.8127.0",
+  "externalRequests": [],
+  "errors": []
+}
