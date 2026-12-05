@@ -1,0 +1,242 @@
+[
+  {
+    "file": "assets/images/fossils/shell-rock.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandstone_with_fossil_shells.jpg",
+    "author": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "slide": 3,
+    "dimensions": [
+      960,
+      676
+    ],
+    "bytes": 254478,
+    "sha256": "ff5281dbf75198420f17cf2cb07826555c71178cd863218ccf88b536019af202",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "shell-rock"
+  },
+  {
+    "file": "assets/images/fossils/trilobite.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Asaphus_kowalewskii_3.jpg",
+    "author": "DanielCD",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Asaphus_kowalewskii_3.jpg",
+    "slide": 3,
+    "dimensions": [
+      640,
+      480
+    ],
+    "bytes": 57317,
+    "sha256": "77c0ba64d3fadf61d8c0f4dd3026b303a218fffd7256bbe489fd224cc327feb1",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "trilobite"
+  },
+  {
+    "file": "assets/images/fossils/fish.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leptolepides_knorri_-_Museum_fur_Naturkunde,_Berlin_-_DSC09937.JPG",
+    "author": "Daderot",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "slide": 8,
+    "dimensions": [
+      500,
+      314
+    ],
+    "bytes": 29422,
+    "sha256": "f7cde9d0a055d3ec587cfa4ea6e5c8e5597d14e29cf6ab941bf66bd925af9a60",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "fish"
+  },
+  {
+    "file": "assets/images/fossils/amber.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Amber.insect.800pix.050203.jpg",
+    "author": "Adrian Pingstone (Apingstone)",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Amber.insect.800pix.050203.jpg",
+    "slide": 9,
+    "dimensions": [
+      800,
+      359
+    ],
+    "bytes": 42443,
+    "sha256": "f166d9a1b87aabefe6b87316d4aceeb40931b4a07176e26f67d9eb0bbb49e54d",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "amber"
+  },
+  {
+    "file": "assets/images/fossils/petrified-wood.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Polished_slice_of_petrified_wood.jpg",
+    "author": "Michael Gäbler",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "slide": 10,
+    "dimensions": [
+      500,
+      606
+    ],
+    "bytes": 98538,
+    "sha256": "3f0081cd3d0d62e0d0967580a08af088a5c420815490863ce48231eb97dbb96a",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "petrified-wood"
+  },
+  {
+    "file": "assets/images/fossils/trace.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:RusophycusOrdovician.jpg",
+    "author": "Mark A. Wilson (Wilson44691), College of Wooster",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:RusophycusOrdovician.jpg",
+    "slide": 11,
+    "dimensions": [
+      960,
+      568
+    ],
+    "bytes": 210573,
+    "sha256": "9f302b2450b50eb2daf81993f9ccd29d33bd72f03f2c2dd72a78fce6788e7762",
+    "changes": "Downloaded display-size JPEG; CSS crop, sepia, saturation and brightness adjustments at runtime; no AI generation.",
+    "id": "trace"
+  },
+  {
+    "id": "layers",
+    "file": "assets/images/environments/layers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MatmorFormation2009.JPG",
+    "author": "Mark A. Wilson",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:MatmorFormation2009.JPG",
+    "slide": 2,
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes": 728463,
+    "sha256": "c9ecff7a35a22d6e9b93f70f7720edd18aa21274061ad3036ca3b61f3a6bfc14",
+    "changes": "Locally resized to maximum 1600 px, JPEG quality 88 with metadata stripped; CSS frame and mild color adjustment. No artificial upscaling or generated image."
+  },
+  {
+    "id": "sediment-plume",
+    "file": "assets/images/environments/sediment-plume.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sediment_in_the_Gulf_of_Mexico.jpg",
+    "author": "NASA / Norman Kuring",
+    "license": "Public domain (US NASA)",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Sediment_in_the_Gulf_of_Mexico.jpg",
+    "slide": 5,
+    "dimensions": [
+      960,
+      875
+    ],
+    "bytes": 306762,
+    "sha256": "d81b2c3e41bb37185ba67b295065a9c93cf90e319f2e906bd509c48850d839f5",
+    "changes": "Downloaded display-size JPEG; presentation may crop, round corners and mildly adjust color with CSS. No AI-generated image."
+  },
+  {
+    "id": "fossil-bed",
+    "file": "assets/images/fossils/fossil-bed.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Isocrinus_nicoleti_Encrinite_Mt_Carmel.jpg",
+    "author": "Mark A. Wilson",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Isocrinus_nicoleti_Encrinite_Mt_Carmel.jpg",
+    "slide": 5,
+    "dimensions": [
+      960,
+      662
+    ],
+    "bytes": 320787,
+    "sha256": "9f045a347a67615174cad0e6f94f7a73392da6354c3bb44524bbd1f6388da09d",
+    "changes": "Downloaded display-size JPEG; presentation may crop, round corners and mildly adjust color with CSS. No AI-generated image."
+  },
+  {
+    "id": "leaf",
+    "file": "assets/images/fossils/leaf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Viburnum_lesquereuxii_fossil.jpg",
+    "author": "Mark A. Wilson",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Viburnum_lesquereuxii_fossil.jpg",
+    "slide": 4,
+    "dimensions": [
+      1600,
+      1146
+    ],
+    "bytes": 611749,
+    "sha256": "12028cd2d3a9e822222d11e3e8cf67f3f78bda77a14782b49ede086494239e30",
+    "changes": "Locally resized to maximum 1600 px, JPEG quality 88 with metadata stripped; CSS frame and mild color adjustment. No artificial upscaling or generated image."
+  },
+  {
+    "id": "hard-shell",
+    "file": "assets/images/fossils/hard-shell.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brachiopod_fossil_(Ashlock_Formation,_Upper_Ordovician;_Paint_Lick_Elementary_School_outcrop,_Garrard_County,_Kentucky,_USA)_1.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "slide": 6,
+    "dimensions": [
+      960,
+      706
+    ],
+    "bytes": 241545,
+    "sha256": "3800c6cfd1adb13af0867108e0bff31eca038c967d36aa454be469d22cff5942",
+    "changes": "Downloaded display-size JPEG; presentation may crop, round corners and mildly adjust color with CSS. No AI-generated image."
+  },
+  {
+    "id": "glacier",
+    "file": "assets/images/environments/glacier.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grosser_Aletschgletscher_2361.jpg",
+    "author": "Dirk Beyer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "slide": 7,
+    "dimensions": [
+      960,
+      720
+    ],
+    "bytes": 129949,
+    "sha256": "4d3c8da0f9cbbb0e420ed9534741d7c7fef3e03aa9f5b362349f799e22084030",
+    "changes": "Downloaded display-size JPEG; presentation may crop, round corners and mildly adjust color with CSS. No AI-generated image."
+  },
+  {
+    "id": "external-mold",
+    "file": "assets/images/fossils/external-mold.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anomalodonta_gigantea_Waynesville_Franklin_Co_IN.JPG",
+    "author": "Mark A. Wilson",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "slide": 12,
+    "dimensions": [
+      1600,
+      1071
+    ],
+    "bytes": 385941,
+    "sha256": "023207c360363e285d01ac662e4d7516e269395deb47dd8512df866bf2d1397e",
+    "changes": "Locally resized to maximum 1600 px, JPEG quality 88 with metadata stripped; CSS frame and mild color adjustment. No artificial upscaling or generated image."
+  },
+  {
+    "id": "internal-mold",
+    "file": "assets/images/fossils/internal-mold.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Internal_mold,_Hormotoma,_Mollusca,_Gastropoda,_Murchisonioidea_-_Iowa,_USA.jpg",
+    "author": "James St. John",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "slide": 12,
+    "dimensions": [
+      630,
+      994
+    ],
+    "bytes": 173225,
+    "sha256": "fc18882547d34147bdb7f1fc42ed0779a1e5b5e72cc55a1952df0842daba79e6",
+    "changes": "Downloaded display-size JPEG; presentation may crop, round corners and mildly adjust color with CSS. No AI-generated image."
+  },
+  {
+    "id": "mammoth",
+    "file": "assets/images/fossils/mammoth.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lyuba_the_mummified_baby_mammoth.jpg",
+    "author": "Ruth Hartnup",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "slide": 9,
+    "dimensions": [
+      960,
+      686
+    ],
+    "bytes": 185913,
+    "sha256": "197b7668f5d6c66bef82a1df93700e42213d9308fcf94596a756dd1dc6209fcb",
+    "changes": "Display-size museum photograph, mildly adjusted by CSS. Not a reconstruction and not an in-situ glacier photograph."
+  }
+]

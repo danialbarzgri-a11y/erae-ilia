@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-05T19:53:46.115Z",
+  "browser": "158.0.8127.0",
+  "engine": "Chromium",
+  "urlScheme": "file://",
+  "network": "Playwright BrowserContext offline:true throughout",
+  "checks": [
+    {
+      "name": "file:// opens offline with 13 slides and local Persian fonts",
+      "result": "PASS"
+    },
+    {
+      "name": "13 unique slides in both themes: content, notes, image decode, diagram bounds",
+      "result": "PASS"
+    },
+    {
+      "name": "visible lesson explanations, 15 unique local photos and accessible photo viewer",
+      "result": "PASS"
+    },
+    {
+      "name": "projector cover editable in HTML, named teacher, clean audience UI and clean photo viewer",
+      "result": "PASS"
+    },
+    {
+      "name": "theme choice persists after reload",
+      "result": "PASS"
+    },
+    {
+      "name": "previous/next and boundaries",
+      "result": "PASS"
+    },
+    {
+      "name": "all required keyboard navigation",
+      "result": "PASS"
+    },
+    {
+      "name": "TOC jump, dots, Escape and focus return",
+      "result": "PASS"
+    },
+    {
+      "name": "notes navigation stays synchronized",
+      "result": "PASS"
+    },
+    {
+      "name": "comparison table and complete molds diagram",
+      "result": "PASS"
+    },
+    {
+      "name": "fullscreen enters, updates ARIA, and exits",
+      "result": "PASS"
+    },
+    {
+      "name": "hash direct links and invalid hashes are bounded",
+      "result": "PASS"
+    },
+    {
+      "name": "desktop/projector layouts do not scroll or clip in either theme",
+      "result": "PASS"
+    },
+    {
+      "name": "system dark theme on first visit, and blocked storage fallback",
+      "result": "PASS"
+    },
+    {
+      "name": "fullscreen denial gives useful fallback",
+      "result": "PASS"
+    },
+    {
+      "name": "mobile: all slides, both themes, no horizontal page overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "mobile RTL swipe works on text and photographs without opening the viewer",
+      "result": "PASS"
+    },
+    {
+      "name": "no external requests, failed local assets or JavaScript errors",
+      "result": "PASS"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "result": "PASS",
+      "themes": 2,
+      "slides": 13
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "result": "PASS",
+      "themes": 2,
+      "slides": 13
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "result": "PASS",
+      "themes": 2,
+      "slides": 13
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "result": "PASS",
+      "themes": 2,
+      "slides": 13
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "result": "PASS",
+      "themes": 2,
+      "slides": 13
+    }
+  ],
+  "externalRequests": [],
+  "failedRequests": [],
+  "errors": [],
+  "notTested": [
+    "Firefox",
+    "Safari / WebKit",
+    "physical mobile devices",
+    "physical projector",
+    "physical network adapter disconnection"
+  ]
+}

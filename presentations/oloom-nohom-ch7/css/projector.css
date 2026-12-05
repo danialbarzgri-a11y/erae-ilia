@@ -1,0 +1,304 @@
+/* Audience-facing projector layout. Credits and technical details remain in docs/notes. */
+.projector-view {
+  background-image: none;
+}
+.projector-view .app-shell,
+:fullscreen .projector-view .app-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  max-width: min(1800px, calc((100dvh - 112px) * 1.77778 + 6vw));
+  padding: 16px 3vw;
+}
+.projector-view #main {
+  width: 100%;
+}
+.projector-view .stage {
+  border-radius: 20px;
+  box-shadow: 0 12px 45px #142c2310;
+}
+.projector-view .slide:after {
+  display: none;
+}
+.projector-view .slide-visual {
+  justify-content: center;
+}
+.projector-view .photo-wrap figcaption {
+  font-size: 1cqw;
+  line-height: 1.9;
+}
+.projector-view .photo-and-diagram .photo-pair .photo-wrap figcaption {
+  font-size: 0.9cqw;
+}
+.projector-view .wide.has-gallery .photo-wrap img {
+  height: 10.2cqw;
+}
+.projector-view .wide.has-gallery .photo-wrap figcaption {
+  font-size: 0.85cqw;
+}
+.projector-view .wide-actions:empty {
+  display: none;
+}
+.projector-view .photo-grid .photo-wrap img {
+  object-fit: contain;
+}
+.projector-view .slide:not(.photo-and-diagram) .photo-pair {
+  grid-template-columns: 1fr;
+}
+.projector-view .slide:not(.photo-and-diagram) .photo-pair img {
+  height: 17cqw;
+}
+.projector-view
+  .slide:not(.photo-and-diagram)
+  .photo-pair
+  .photo-wrap
+  figcaption {
+  font-size: 0.9cqw;
+}
+.projector-view .slide:not(.photo-and-diagram) .photo-pair {
+  gap: 1.2cqw;
+}
+.projector-view .wide.has-gallery .photo-pair .photo-wrap img {
+  height: 10.2cqw;
+}
+.projector-view .cover {
+  display: block;
+  padding: 0;
+  height: 100%;
+  background: var(--paper);
+}
+.classic-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 3.4cqw;
+  text-align: center;
+}
+.classic-cover .invocation {
+  color: var(--ink);
+  font-size: 2.25cqw;
+  line-height: 1.8;
+  margin-bottom: 3.2cqw;
+}
+.classic-cover .cover-course {
+  color: var(--muted);
+  font-size: 1.65cqw;
+  margin-bottom: 1cqw;
+  line-height: 2;
+}
+.projector-view .classic-cover h1 {
+  font-size: 4.4cqw;
+  line-height: 1.65;
+  max-width: none;
+  letter-spacing: -0.08cqw;
+}
+.cover-divider {
+  width: 5.5cqw;
+  height: 2px;
+  background: var(--gold);
+  margin: 2.4cqw 0;
+  border-radius: 2px;
+}
+.cover-people {
+  margin: 0;
+  display: grid;
+  gap: 1.25cqw;
+}
+.cover-people > div {
+  display: flex;
+  gap: 1cqw;
+  align-items: baseline;
+  justify-content: center;
+}
+.cover-people dt {
+  color: var(--muted);
+  font-size: 1.32cqw;
+}
+.cover-people dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.7cqw;
+  line-height: 1.9;
+}
+.projector-view .presentation-toolbar {
+  min-height: 65px;
+  padding: 9px 0 6px;
+  gap: 18px;
+}
+.projector-view .presentation-tools {
+  gap: 16px;
+}
+.projector-view .primary-btn {
+  min-height: 40px;
+  padding: 9px 17px;
+}
+.projector-view .header-tools {
+  display: contents;
+}
+.projector-view .presentation-tools > .icon-btn {
+  border: 1px solid var(--line);
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+}
+.projector-view .progress-track {
+  height: 2px;
+}
+.projector-view .photo-modal .modal-header {
+  padding-bottom: 12px;
+}
+.projector-view .photo-modal .modal-header h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+.projector-view #photo-caption {
+  font-size: 18px;
+}
+.projector-view .photo-modal img {
+  max-height: 64dvh;
+}
+@media (max-width: 1100px) and (min-width: 601px) {
+  .projector-view .presentation-tools {
+    gap: 10px;
+  }
+  .projector-view .tool-btn span {
+    display: none;
+  }
+  .projector-view .slide-dots {
+    gap: 0;
+  }
+  .projector-view .primary-btn {
+    font-size: 11px;
+    gap: 13px;
+    padding: 8px 12px;
+  }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  .projector-view .app-shell,
+  :fullscreen .projector-view .app-shell {
+    max-width: calc((100dvh - 66px) * 1.77778 + 6vw);
+    padding: 8px 3vw;
+  }
+  .projector-view .presentation-toolbar {
+    min-height: 44px;
+    padding: 5px 0;
+    gap: 10px;
+  }
+  .projector-view .primary-btn {
+    padding: 4px 10px;
+    min-height: 29px;
+    font-size: 10px;
+  }
+  .projector-view .presentation-tools {
+    gap: 8px;
+  }
+  .projector-view .presentation-tools > .icon-btn {
+    width: 27px;
+    height: 27px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .projector-view .app-shell,
+  :fullscreen .projector-view .app-shell {
+    display: block;
+    max-width: none;
+    min-height: 100dvh;
+    padding: 15px 14px;
+  }
+  .projector-view .cover-stage {
+    min-height: 560px;
+  }
+  .projector-view .cover {
+    min-height: 560px;
+  }
+  .classic-cover {
+    min-height: 560px;
+    padding: 36px 20px;
+  }
+  .classic-cover .invocation {
+    font-size: 25px;
+    margin-bottom: 36px;
+  }
+  .classic-cover .cover-course {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  .projector-view .classic-cover h1 {
+    font-size: 32px;
+    line-height: 1.85;
+    letter-spacing: -0.5px;
+  }
+  .cover-divider {
+    width: 55px;
+    margin: 28px 0;
+  }
+  .cover-people {
+    gap: 20px;
+  }
+  .cover-people > div {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .cover-people dt {
+    font-size: 12px;
+  }
+  .cover-people dd {
+    font-size: 17px;
+  }
+  .projector-view .presentation-toolbar {
+    padding: 16px 0;
+    gap: 15px 8px;
+  }
+  .projector-view .presentation-tools {
+    gap: 9px;
+  }
+  .projector-view .presentation-tools > .icon-btn {
+    width: 29px;
+    height: 29px;
+    font-size: 18px;
+  }
+  .projector-view .counter {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .projector-view .navigation-buttons {
+    gap: 6px;
+  }
+  .projector-view .primary-btn {
+    padding: 8px 12px;
+    min-height: 36px;
+    gap: 12px;
+    font-size: 10px;
+  }
+  .projector-view .prev-btn {
+    width: 31px;
+    height: 31px;
+  }
+  .projector-view .photo-wrap figcaption,
+  .projector-view .photo-and-diagram .photo-pair .photo-wrap figcaption,
+  .projector-view .wide.has-gallery .photo-wrap figcaption,
+  .projector-view
+    .slide:not(.photo-and-diagram)
+    .photo-pair
+    .photo-wrap
+    figcaption {
+    font-size: 12px;
+    line-height: 2;
+  }
+  .projector-view .wide.has-gallery .photo-wrap img,
+  .projector-view .wide.has-gallery .photo-pair .photo-wrap img,
+  .projector-view .slide:not(.photo-and-diagram) .photo-pair img {
+    height: 200px;
+  }
+  .projector-view .slide:not(.photo-and-diagram) .photo-pair {
+    gap: 15px;
+  }
+}

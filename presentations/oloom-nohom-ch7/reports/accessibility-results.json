@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-05T19:53:52.057Z",
+  "tool": "axe-core 4.14.1",
+  "browser": "158.0.8127.0",
+  "scans": 36,
+  "violations": 0,
+  "results": [
+    {
+      "name": "light slide 1",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 2",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 3",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 4",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 5",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 6",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 7",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 8",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 9",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 10",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 11",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 12",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light slide 13",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light toc dialog",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "light notes dialog",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "light help dialog",
+      "violations": [],
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "light photo viewer",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "light comparison dialog",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "dark slide 1",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 2",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 3",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 4",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 5",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 6",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 7",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 8",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 9",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 10",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 11",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 12",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark slide 13",
+      "violations": [],
+      "incompleteRules": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark toc dialog",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "dark notes dialog",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "dark help dialog",
+      "violations": [],
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "name": "dark photo viewer",
+      "violations": [],
+      "incompleteRules": []
+    },
+    {
+      "name": "dark comparison dialog",
+      "violations": [],
+      "incompleteRules": []
+    }
+  ],
+  "scope": "Automated WCAG 2 A/AA and best-practice checks, not a full accessibility certification. Incomplete rules still need human review, especially text over images."
+}
