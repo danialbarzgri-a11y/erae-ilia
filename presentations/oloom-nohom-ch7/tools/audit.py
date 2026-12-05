@@ -48,7 +48,7 @@ assert len({s['title'] for s in slides})==13
 assert len(data['comparison'])==6
 for s in slides:
     assert all(s.get(k) for k in ('title','lead','detail','note','next','page'))
-    assert s.get('image') or s.get('diagram')
+    assert s.get('type')=='cover' or s.get('image') or s.get('diagram')
     assert len(s['note'])>200
     for prohibited in ('دایناسور','خود را بیازمایید','فکر کنید','Quiz','Scoring','Answer Submission'):
         assert prohibited not in json.dumps(s,ensure_ascii=False),f'Prohibited lesson content: {prohibited}'
@@ -60,7 +60,7 @@ for s in slides:
 images=[p['image'] for s in slides for p in ([s] if s.get('image') else []) + s.get('gallery',[])]
 assert len(images)==len(set(images))==15
 assert set(images)==set(data['photos'])
-assert all(s.get('image') or s.get('gallery') for s in slides[:12]), 'Every teaching slide before the concept map needs real photographic evidence'
+assert all(s.get('image') or s.get('gallery') for s in slides[1:12]), 'Every teaching slide between the classic cover and concept map needs real photographic evidence'
 svg_names=[]
 for path in (ROOT/'assets/images/diagrams').glob('*.svg'):
     svg=path.read_text();ET.fromstring(svg)

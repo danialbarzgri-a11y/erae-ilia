@@ -142,11 +142,13 @@ try {
       const photos = new Set();
       for (let i = 0; i < 13; i++) {
         await page.evaluate((i) => Presentation.go(i), i);
-        assert(
-          (await page.locator("#stage .lesson-explainer").innerText()).length >
-            80,
-        );
-        if (i < 12) assert(await page.locator("#stage [data-photo]").count());
+        if (i > 0)
+          assert(
+            (await page.locator("#stage .lesson-explainer").innerText())
+              .length > 80,
+          );
+        if (i > 0 && i < 12)
+          assert(await page.locator("#stage [data-photo]").count());
         for (const button of await page.locator("#stage [data-photo]").all()) {
           photos.add(await button.getAttribute("data-photo"));
           await button.click();
@@ -167,6 +169,69 @@ try {
         }
       }
       assert.equal(photos.size, 15);
+      await page.evaluate(() => Presentation.go(0));
+    },
+  );
+  await check(
+    "projector cover editable in HTML, named teacher, clean audience UI and clean photo viewer",
+    async () => {
+      await page.evaluate(() => Presentation.go(0));
+      assert((await page.locator("#stage").innerText()).includes("به نام خدا"));
+      assert.equal(
+        await page.locator("#teacher-name").innerText(),
+        "سید حسین حسینی",
+      );
+      assert.equal(await page.locator("#stage img").count(), 0);
+      assert.equal(await page.locator("#stage .lesson-explainer").count(), 0);
+      const original = await page.locator("#presenter-name").innerText();
+      await page.evaluate(() => {
+        document
+          .getElementById("cover-template")
+          .content.querySelector("#presenter-name").textContent =
+          "نام آزمایشی ارائه‌دهنده";
+        Presentation.go(1);
+        Presentation.go(0);
+      });
+      assert.equal(
+        await page.locator("#presenter-name").innerText(),
+        "نام آزمایشی ارائه‌دهنده",
+      );
+      await page.evaluate((name) => {
+        document
+          .getElementById("cover-template")
+          .content.querySelector("#presenter-name").textContent = name;
+        Presentation.go(0);
+      }, original);
+      for (let i = 0; i < 13; i++) {
+        await page.evaluate((i) => Presentation.go(i), i);
+        assert.equal(
+          await page
+            .locator(
+              ".brand,.offline-badge,.chapter-line,.site-footer,#stage .source-tag,#stage .visual-label,#stage .diagram-note",
+            )
+            .count(),
+          0,
+        );
+        assert(!(await page.locator("#stage").innerText()).includes("کتاب"));
+        const visible = await page.locator("body").innerText();
+        for (const label of [
+          "روایت زمین",
+          "پروندهٔ علمی",
+          "کاملاً آفلاین",
+          "بر اساس صفحات",
+          "کتاب درسی · صفحه",
+        ])
+          assert(!visible.includes(label), label);
+      }
+      await page.evaluate(() => Presentation.go(2));
+      await page.locator("[data-photo]").first().click();
+      assert.equal(
+        await page
+          .locator("#photo-dialog .modal-footnote,#photo-dialog .eyebrow")
+          .count(),
+        0,
+      );
+      await page.keyboard.press("Escape");
       await page.evaluate(() => Presentation.go(0));
     },
   );
@@ -446,6 +511,7 @@ try {
         touchPoints: [],
       });
       assert.equal(await mp.evaluate(() => Presentation.current), 0);
+      await mp.evaluate(() => Presentation.go(1));
       const image = mp.locator("#stage .photo-open").first();
       await image.scrollIntoViewIfNeeded();
       const box = await image.boundingBox();
@@ -461,7 +527,7 @@ try {
         type: "touchEnd",
         touchPoints: [],
       });
-      assert.equal(await mp.evaluate(() => Presentation.current), 1);
+      assert.equal(await mp.evaluate(() => Presentation.current), 2);
       assert.equal(
         await mp.locator("#photo-dialog").evaluate((d) => d.open),
         false,

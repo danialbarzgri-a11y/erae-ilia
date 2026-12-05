@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <link rel="stylesheet" href="css/refinement.css" />
+    <link rel="stylesheet" href="css/projector.css" />
     <script src="js/diagrams.js" defer></script>
     <script src="js/photos.js" defer></script>
     <script src="js/slides.js" defer></script>
@@ -26,62 +27,31 @@
     <script src="js/interactions.js" defer></script>
     <script src="js/app.js" defer></script>
   </head>
-  <body>
+  <body class="projector-view">
+    <!-- جلد ارائه: برای تغییر نام خودتان، متن داخل presenter-name را ویرایش کنید. -->
+    <!-- نام دبیر و نام درس هم مستقیماً در همین بخش HTML قابل تغییرند. -->
+    <template id="cover-template">
+      <div class="classic-cover">
+        <p class="invocation">به نام خدا</p>
+        <p class="cover-course">علوم تجربی پایهٔ نهم · فصل هفتم</p>
+        <h1 id="slide-title">آثاری از گذشتهٔ زمین</h1>
+        <div class="cover-divider" aria-hidden="true"></div>
+        <dl class="cover-people">
+          <div>
+            <dt>دبیر</dt>
+            <dd id="teacher-name">سید حسین حسینی</dd>
+          </div>
+          <div>
+            <dt>ارائه‌دهنده</dt>
+            <dd><span id="presenter-name">نام و نام خانوادگی شما</span></dd>
+          </div>
+        </dl>
+      </div>
+    </template>
     <a class="skip-link" href="#stage">رفتن به اسلاید</a>
     <div class="app-shell">
-      <header class="site-header">
-        <a
-          class="brand"
-          href="#slide-1"
-          aria-label="آثاری از گذشتهٔ زمین؛ رفتن به جلد"
-        >
-          <span class="brand-symbol" aria-hidden="true"
-            ><svg viewBox="0 0 40 40" fill="none">
-              <path
-                d="M30 31C11 39 1 18 14 8C26-1 39 12 30 24C23 33 12 24 18 17C22 12 28 18 23 21"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <path
-                d="m9 10 5 4m7-9 1 6m12 0-5 4m5 10-6-2m-8 12 1-7"
-                stroke="currentColor"
-              /></svg
-          ></span>
-          <span
-            ><strong>روایت زمین</strong
-            ><small>علوم تجربی · پایه نهم</small></span
-          >
-        </a>
-        <div class="header-center">
-          <span>فصل هفتم</span><i></i><span>آثاری از گذشتهٔ زمین</span>
-        </div>
-        <div class="header-tools">
-          <span class="offline-badge"><i></i>کاملاً آفلاین</span>
-          <button
-            id="theme-toggle"
-            class="icon-btn"
-            type="button"
-            aria-label="تغییر تم"
-            title="تغییر تم"
-          ></button>
-          <button
-            id="help-open"
-            class="icon-btn"
-            type="button"
-            aria-label="راهنمای ارائه"
-            title="راهنمای ارائه"
-          >
-            ؟
-          </button>
-        </div>
-      </header>
       <main id="main">
-        <div class="chapter-line">
-          <span id="section-label">آغاز یک سفر</span
-          ><span class="chapter-line-end"
-            >پروندهٔ علمی <b dir="ltr">۰۷ / EARTH ARCHIVE</b></span
-          >
-        </div>
+        <span id="section-label" class="sr-only">آغاز ارائه</span>
         <section
           id="stage"
           class="stage"
@@ -132,6 +102,7 @@
             <span class="toolbar-separator"></span>
             <button
               id="toc-open"
+              aria-label="فهرست اسلایدها"
               class="tool-btn"
               type="button"
               aria-haspopup="dialog"
@@ -144,6 +115,7 @@
             </button>
             <button
               id="notes-open"
+              aria-label="یادداشت ارائه‌دهنده"
               class="tool-btn"
               type="button"
               aria-haspopup="dialog"
@@ -163,6 +135,22 @@
                 <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
               </svg>
             </button>
+            <button
+              id="theme-toggle"
+              class="icon-btn"
+              type="button"
+              aria-label="تغییر تم"
+              title="تغییر تم"
+            ></button>
+            <button
+              id="help-open"
+              class="icon-btn"
+              type="button"
+              aria-label="راهنمای ارائه"
+              title="راهنمای ارائه"
+            >
+              ؟
+            </button>
           </div>
         </div>
         <div
@@ -177,13 +165,6 @@
           <span></span>
         </div>
       </main>
-      <footer class="site-footer">
-        <span>از دل سنگ‌ها، به گذشتهٔ زمین</span
-        ><span class="keyboard-hint"
-          ><kbd>←</kbd><kbd>→</kbd> جابه‌جایی <i>·</i>
-          <kbd>Space</kbd> ادامه</span
-        ><span>بر اساس صفحات ۷۳ تا ۷۸ کتاب درسی</span>
-      </footer>
     </div>
     <dialog id="toc-dialog" class="modal toc-modal" aria-labelledby="toc-title">
       <div class="modal-header">
@@ -320,10 +301,6 @@
           <tbody id="compare-body"></tbody>
         </table>
       </div>
-      <p class="modal-footnote">
-        بازنویسی متن اصلی صفحات ۷۶ تا ۷۸؛ دسته‌بندی برای توضیح است، نه فعالیت
-        دانش‌آموزی.
-      </p>
     </dialog>
     <dialog
       id="photo-dialog"
@@ -332,8 +309,7 @@
     >
       <div class="modal-header">
         <div>
-          <span class="eyebrow">عکس واقعی · فایل محلی</span>
-          <h2 id="photo-title">نمای نزدیک شواهد</h2>
+          <h2 id="photo-title">تصویر</h2>
         </div>
         <button
           class="icon-btn close-dialog"
@@ -346,10 +322,6 @@
       <img id="photo-large" alt="" />
       <p id="photo-caption"></p>
       <p id="photo-attribution" dir="ltr"></p>
-      <p class="modal-footnote">
-        اعتبار و مجوز کامل در SOURCES.md همراه ارائه ثبت شده است. بزرگ‌نمایی،
-        جزئیات تازه‌ای فراتر از وضوح فایل اصلی ایجاد نمی‌کند.
-      </p>
     </dialog>
     <div id="toast" class="toast" role="status" hidden></div>
   </body>

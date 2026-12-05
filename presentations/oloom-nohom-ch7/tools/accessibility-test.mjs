@@ -63,7 +63,7 @@ try {
       await scan(`${theme} ${name} dialog`);
       await page.keyboard.press("Escape");
     }
-    await page.evaluate(() => Presentation.go(0));
+    await page.evaluate(() => Presentation.go(2));
     await page.locator("[data-photo]").first().click();
     await scan(`${theme} photo viewer`);
     await page.keyboard.press("Escape");
